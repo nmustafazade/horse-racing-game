@@ -1,32 +1,32 @@
 <script setup>
-import { computed } from 'vue';
-import { Pause, Play, RotateCcw, SkipForward, Wand2 } from '@lucide/vue';
-import { useRaceStore } from '../stores/raceStore';
+import { computed } from "vue";
+import { Pause, Play, RotateCcw, SkipForward, Wand2 } from "@lucide/vue";
+import { useRaceStore } from "../stores/raceStore";
 
 const store = useRaceStore();
 
 const primaryLabel = computed(() => {
-  if (store.status === 'running') {
-    return 'Running';
+  if (store.status === "running") {
+    return "Running";
   }
 
-  if (store.status === 'paused') {
-    return 'Resume';
+  if (store.status === "paused") {
+    return "Resume";
   }
 
-  if (store.status === 'complete') {
-    return 'New card';
+  if (store.status === "complete") {
+    return "New card";
   }
 
-  if (store.status === 'idle') {
-    return 'Generate';
+  if (store.status === "idle") {
+    return "Generate";
   }
 
   if (store.currentRace) {
-    return 'Next race';
+    return "Next race";
   }
 
-  return 'Start race';
+  return "Start race";
 });
 
 const currentRaceNumber = computed(() => {
@@ -41,7 +41,7 @@ const currentRaceNumber = computed(() => {
 
 const activeDistance = computed(() => {
   if (!store.activeProgramRace) {
-    return '----';
+    return "----";
   }
 
   return store.activeProgramRace.distance;
@@ -49,7 +49,7 @@ const activeDistance = computed(() => {
 
 const favoriteName = computed(() => {
   if (!store.favoriteHorse) {
-    return 'No runner selected';
+    return "No runner selected";
   }
 
   return store.favoriteHorse.name;
@@ -64,16 +64,16 @@ const completedPercent = computed(() => {
 });
 
 function shouldShowWandIcon() {
-  return store.status === 'complete' || store.status === 'idle';
+  return store.status === "complete" || store.status === "idle";
 }
 
 function handlePrimary() {
-  if (store.status === 'paused') {
+  if (store.status === "paused") {
     store.resumeRace();
     return;
   }
 
-  if (store.status === 'complete' || store.status === 'idle') {
+  if (store.status === "complete" || store.status === "idle") {
     store.generateTournament();
     return;
   }
@@ -87,14 +87,14 @@ function handlePrimary() {
     <div class="panel-heading">
       <div>
         <p class="eyebrow">Command Center</p>
-        <h2>Launch Deck</h2>
+        <h2>Race Control</h2>
       </div>
       <span class="status-pill" :class="store.status">{{ store.status }}</span>
     </div>
 
     <div class="race-brief" aria-live="polite">
       <div class="heat-display">
-        <span>Next Heat</span>
+        <span>Next Race</span>
         <strong>{{ currentRaceNumber }}</strong>
         <small>of {{ store.distances.length }}</small>
       </div>
@@ -105,7 +105,9 @@ function handlePrimary() {
         </div>
         <div class="brief-progress">
           <span>Progress</span>
-          <strong>{{ store.completedCount }}/{{ store.distances.length }}</strong>
+          <strong
+            >{{ store.completedCount }}/{{ store.distances.length }}</strong
+          >
           <i><b :style="{ width: `${completedPercent}%` }"></b></i>
         </div>
       </div>
@@ -118,7 +120,12 @@ function handlePrimary() {
     </div>
 
     <div class="control-dock">
-      <button type="button" class="icon-button primary" :disabled="store.status === 'running'" @click="handlePrimary">
+      <button
+        type="button"
+        class="icon-button primary"
+        :disabled="store.status === 'running'"
+        @click="handlePrimary"
+      >
         <Wand2 v-if="shouldShowWandIcon()" :size="18" />
         <Play v-else :size="18" />
         <span>{{ primaryLabel }}</span>
@@ -147,14 +154,24 @@ function handlePrimary() {
           <span>Skip</span>
         </button>
 
-        <button type="button" class="square-button" title="Reset tournament" @click="store.resetTournament()">
+        <button
+          type="button"
+          class="square-button"
+          title="Reset tournament"
+          @click="store.resetTournament()"
+        >
           <RotateCcw :size="17" />
           <span>Reset</span>
         </button>
       </div>
     </div>
 
-    <button type="button" class="icon-button secondary card-action" title="Generate tournament" @click="store.generateTournament()">
+    <button
+      type="button"
+      class="icon-button secondary card-action"
+      title="Generate tournament"
+      @click="store.generateTournament()"
+    >
       <Wand2 :size="16" />
       <span>Generate New Card</span>
     </button>
